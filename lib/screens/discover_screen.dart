@@ -1034,7 +1034,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 Consumer<SettingsProvider>(
                   builder: (context, settingsProvider, child) {
                     if (_continueWatching.isNotEmpty && settingsProvider.showHeroSection) {
-                      return _buildHeroSection();
+                      return _buildHeroSection(showRatings: settingsProvider.showRatings);
                     }
                     // Add top padding when hero is not shown
                     return SliverToBoxAdapter(
@@ -1163,7 +1163,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     );
   }
 
-  Widget _buildHeroSection() {
+  Widget _buildHeroSection({required bool showRatings}) {
     final statusBarHeight = MediaQuery.of(context).padding.top;
     final useSideNav = PlatformDetector.shouldUseSideNavigation(context);
     final heroHeight = useSideNav ? MediaQuery.of(context).size.height * 0.75 : 500 + statusBarHeight;
@@ -1189,7 +1189,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                   }
                 },
                 itemBuilder: (context, index) {
-                  return _buildHeroItem(_continueWatching[index]);
+                  return _buildHeroItem(_continueWatching[index], showRatings: showRatings);
                 },
               ),
               // Bottom gradient that extends past hero bounds to ensure seamless blend
@@ -1274,8 +1274,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     );
   }
 
-  Widget _buildHeroItem(MediaMetadata heroItem) {
+  Widget _buildHeroItem(MediaMetadata heroItem, {required bool showRatings}) {
     final isEpisode = heroItem.isEpisode;
+    final heroRating = showRatings ? heroItem.rating : null;
     final showName = heroItem.seriesTitle ?? heroItem.title;
     final screenWidth = MediaQuery.of(context).size.width;
     final isLargeScreen = ScreenBreakpoints.isWideTabletOrLarger(screenWidth);
@@ -1486,12 +1487,12 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       ),
 
                     // Metadata as dot-separated text with content type
-                    if (heroItem.year != null || heroItem.contentRating != null || heroItem.rating != null) ...[
+                    if (heroItem.year != null || heroItem.contentRating != null || heroRating != null) ...[
                       const SizedBox(height: 16),
                       Text(
                         [
                           contentTypeLabel,
-                          if (heroItem.rating != null) '★ ${heroItem.rating!.toStringAsFixed(1)}',
+                          if (heroRating != null) '★ ${heroRating.toStringAsFixed(1)}',
                           if (heroItem.contentRating != null) formatContentRating(heroItem.contentRating!),
                           if (heroItem.year != null) heroItem.year.toString(),
                         ].join(' • '),

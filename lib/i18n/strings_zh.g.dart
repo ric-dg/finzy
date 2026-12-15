@@ -264,6 +264,8 @@ class _Translations$settings$zh implements Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => '侧边栏保持展开状态，内容区域自动调整';
 	@override String get showUnwatchedCount => '显示未观看数量';
 	@override String get showUnwatchedCountDescription => '在剧集和季上显示未观看的集数';
+	@override String get showRatings => '显示评分';
+	@override String get showRatingsDescription => '显示影评人、观众和用户评分';
 	@override String get playerBackend => '播放器引擎';
 	@override String get exoPlayer => 'ExoPlayer（推荐）';
 	@override String get exoPlayerDescription => 'Android 原生播放器，硬件支持更好';
@@ -1472,6 +1474,8 @@ extension on TranslationsZh {
 			'settings.alwaysKeepSidebarOpenDescription' => '侧边栏保持展开状态，内容区域自动调整',
 			'settings.showUnwatchedCount' => '显示未观看数量',
 			'settings.showUnwatchedCountDescription' => '在剧集和季上显示未观看的集数',
+			'settings.showRatings' => '显示评分',
+			'settings.showRatingsDescription' => '显示影评人、观众和用户评分',
 			'settings.playerBackend' => '播放器引擎',
 			'settings.exoPlayer' => 'ExoPlayer（推荐）',
 			'settings.exoPlayerDescription' => 'Android 原生播放器，硬件支持更好',
@@ -1845,10 +1849,10 @@ extension on TranslationsZh {
 			'errors.noClientAvailable' => '没有可用客户端',
 			'errors.authenticationFailed' => ({required Object error}) => '验证失败: ${error}',
 			'errors.couldNotLaunchUrl' => '无法打开授权 URL',
-			'errors.pleaseEnterToken' => '请输入一个令牌',
-			'errors.invalidToken' => '令牌无效',
 			_ => null,
 		} ?? switch (path) {
+			'errors.pleaseEnterToken' => '请输入一个令牌',
+			'errors.invalidToken' => '令牌无效',
 			'errors.failedToVerifyToken' => ({required Object error}) => '无法验证令牌: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '无法切换到 ${displayName}',
 			'libraries.title' => '媒体库',

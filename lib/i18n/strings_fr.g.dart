@@ -264,6 +264,8 @@ class _Translations$settings$fr implements Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'La barre latérale reste étendue et la zone de contenu s\'adapte';
 	@override String get showUnwatchedCount => 'Afficher le nombre non visionné';
 	@override String get showUnwatchedCountDescription => 'Afficher le nombre d\'épisodes non visionnés pour les séries et saisons';
+	@override String get showRatings => 'Afficher les notes';
+	@override String get showRatingsDescription => 'Afficher les notes des critiques, du public et personnelles';
 	@override String get playerBackend => 'Moteur de lecture';
 	@override String get exoPlayer => 'ExoPlayer (Recommandé)';
 	@override String get exoPlayerDescription => 'Lecteur natif Android avec meilleur support matériel';
@@ -1472,6 +1474,8 @@ extension on TranslationsFr {
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barre latérale reste étendue et la zone de contenu s\'adapte',
 			'settings.showUnwatchedCount' => 'Afficher le nombre non visionné',
 			'settings.showUnwatchedCountDescription' => 'Afficher le nombre d\'épisodes non visionnés pour les séries et saisons',
+			'settings.showRatings' => 'Afficher les notes',
+			'settings.showRatingsDescription' => 'Afficher les notes des critiques, du public et personnelles',
 			'settings.playerBackend' => 'Moteur de lecture',
 			'settings.exoPlayer' => 'ExoPlayer (Recommandé)',
 			'settings.exoPlayerDescription' => 'Lecteur natif Android avec meilleur support matériel',
@@ -1845,10 +1849,10 @@ extension on TranslationsFr {
 			'errors.noClientAvailable' => 'Aucun client disponible',
 			'errors.authenticationFailed' => ({required Object error}) => 'Échec de l\'authentification: ${error}',
 			'errors.couldNotLaunchUrl' => 'Impossible de lancer l\'URL d\'authentification',
-			'errors.pleaseEnterToken' => 'Veuillez saisir un token',
-			'errors.invalidToken' => 'Token invalide',
 			_ => null,
 		} ?? switch (path) {
+			'errors.pleaseEnterToken' => 'Veuillez saisir un token',
+			'errors.invalidToken' => 'Token invalide',
 			'errors.failedToVerifyToken' => ({required Object error}) => 'Échec de la vérification du token: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Impossible de changer de profil vers ${displayName}',
 			'libraries.title' => 'Bibliothèques',

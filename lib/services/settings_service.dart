@@ -131,6 +131,7 @@ class SettingsService extends BaseSharedPreferencesService {
   static const String _keyLiveTvMaxStreamingBitrate = 'live_tv_max_streaming_bitrate';
   static const String _keyAlwaysKeepSidebarOpen = 'always_keep_sidebar_open';
   static const String _keyShowUnwatchedCount = 'show_unwatched_count';
+  static const String _keyShowRatings = 'show_ratings';
   static const String _keyGlobalShaderPreset = 'global_shader_preset';
   static const String _keyDefaultBoxFitMode = 'default_box_fit_mode';
   static const String _keyRequireProfileSelectionOnOpen = 'require_profile_selection_on_open';
@@ -1336,6 +1337,15 @@ class SettingsService extends BaseSharedPreferencesService {
     return prefs.getBool(_keyShowUnwatchedCount) ?? true; // Default: enabled (show counts)
   }
 
+  // Show Ratings (critic, audience and user ratings; content ratings are not affected)
+  Future<void> setShowRatings(bool enabled) async {
+    await prefs.setBool(_keyShowRatings, enabled);
+  }
+
+  bool getShowRatings() {
+    return prefs.getBool(_keyShowRatings) ?? true; // Default: enabled (show ratings)
+  }
+
   // Global Shader Preset (for MPV video enhancement)
   Future<void> setGlobalShaderPreset(String presetId) async {
     await prefs.setString(_keyGlobalShaderPreset, presetId);
@@ -1481,6 +1491,7 @@ class SettingsService extends BaseSharedPreferencesService {
       prefs.remove(_keyLiveTvMaxStreamingBitrate),
       prefs.remove(_keyAlwaysKeepSidebarOpen),
       prefs.remove(_keyShowUnwatchedCount),
+      prefs.remove(_keyShowRatings),
       prefs.remove(_keyGlobalShaderPreset),
       prefs.remove(_keyRequireProfileSelectionOnOpen),
       prefs.remove(_keyUseExternalPlayer),

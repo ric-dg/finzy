@@ -93,6 +93,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, TabV
   static const _kShowJellyfinRecommendations = 'show_jellyfin_recommendations';
   static const _kAlwaysKeepSidebarOpen = 'always_keep_sidebar_open';
   static const _kShowUnwatchedCount = 'show_unwatched_count';
+  static const _kShowRatings = 'show_ratings';
   static const _kConfirmExitOnBack = 'confirm_exit_on_back';
   static const _kPlayerBackend = 'player_backend';
   static const _kLiveTvPlayer = 'live_tv_player';
@@ -670,6 +671,20 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, TabV
                 value: settingsProvider.showUnwatchedCount,
                 onChanged: (value) async {
                   await settingsProvider.setShowUnwatchedCount(value);
+                },
+              );
+            },
+          ),
+          Consumer<SettingsProvider>(
+            builder: (context, settingsProvider, child) {
+              return SwitchListTile(
+                focusNode: _focusTracker.get(_kShowRatings),
+                secondary: const AppIcon(Symbols.star_rounded, fill: 1),
+                title: Text(t.settings.showRatings),
+                subtitle: Text(t.settings.showRatingsDescription),
+                value: settingsProvider.showRatings,
+                onChanged: (value) async {
+                  await settingsProvider.setShowRatings(value);
                 },
               );
             },

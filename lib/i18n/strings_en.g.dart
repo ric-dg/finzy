@@ -542,6 +542,12 @@ class Translations$settings$en {
 	/// en: 'Display unwatched episode count on shows and seasons'
 	String get showUnwatchedCountDescription => 'Display unwatched episode count on shows and seasons';
 
+	/// en: 'Show Ratings'
+	String get showRatings => 'Show Ratings';
+
+	/// en: 'Display critic, audience and user ratings'
+	String get showRatingsDescription => 'Display critic, audience and user ratings';
+
 	/// en: 'Player Backend'
 	String get playerBackend => 'Player Backend';
 
@@ -3173,6 +3179,8 @@ extension on Translations {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidebar stays expanded and content area adjusts to fit',
 			'settings.showUnwatchedCount' => 'Show Unwatched Count',
 			'settings.showUnwatchedCountDescription' => 'Display unwatched episode count on shows and seasons',
+			'settings.showRatings' => 'Show Ratings',
+			'settings.showRatingsDescription' => 'Display critic, audience and user ratings',
 			'settings.playerBackend' => 'Player Backend',
 			'settings.exoPlayer' => 'ExoPlayer (Recommended)',
 			'settings.exoPlayerDescription' => 'Android native player with better hardware support',
@@ -3546,10 +3554,10 @@ extension on Translations {
 			'errors.authenticationFailed' => ({required Object error}) => 'Authentication failed: ${error}',
 			'errors.couldNotLaunchUrl' => 'Could not launch auth URL',
 			'errors.pleaseEnterToken' => 'Please enter a token',
-			'errors.invalidToken' => 'Invalid token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Failed to verify token: ${error}',
 			_ => null,
 		} ?? switch (path) {
+			'errors.invalidToken' => 'Invalid token',
+			'errors.failedToVerifyToken' => ({required Object error}) => 'Failed to verify token: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Failed to switch to ${displayName}',
 			'libraries.title' => 'Libraries',
 			'libraries.scanLibraryFiles' => 'Scan Library Files',

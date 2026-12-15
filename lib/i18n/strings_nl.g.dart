@@ -264,6 +264,8 @@ class _Translations$settings$nl implements Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan';
 	@override String get showUnwatchedCount => 'Aantal ongekeken tonen';
 	@override String get showUnwatchedCountDescription => 'Toon aantal ongekeken afleveringen bij series en seizoenen';
+	@override String get showRatings => 'Toon beoordelingen';
+	@override String get showRatingsDescription => 'Toon beoordelingen van critici, publiek en jezelf';
 	@override String get playerBackend => 'Speler backend';
 	@override String get exoPlayer => 'ExoPlayer (Aanbevolen)';
 	@override String get exoPlayerDescription => 'Android-native speler met betere hardware-ondersteuning';
@@ -1472,6 +1474,8 @@ extension on TranslationsNl {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan',
 			'settings.showUnwatchedCount' => 'Aantal ongekeken tonen',
 			'settings.showUnwatchedCountDescription' => 'Toon aantal ongekeken afleveringen bij series en seizoenen',
+			'settings.showRatings' => 'Toon beoordelingen',
+			'settings.showRatingsDescription' => 'Toon beoordelingen van critici, publiek en jezelf',
 			'settings.playerBackend' => 'Speler backend',
 			'settings.exoPlayer' => 'ExoPlayer (Aanbevolen)',
 			'settings.exoPlayerDescription' => 'Android-native speler met betere hardware-ondersteuning',
@@ -1845,10 +1849,10 @@ extension on TranslationsNl {
 			'errors.noClientAvailable' => 'Geen client beschikbaar',
 			'errors.authenticationFailed' => ({required Object error}) => 'Authenticatie mislukt: ${error}',
 			'errors.couldNotLaunchUrl' => 'Kon auth URL niet openen',
-			'errors.pleaseEnterToken' => 'Voer een token in',
-			'errors.invalidToken' => 'Ongeldig token',
 			_ => null,
 		} ?? switch (path) {
+			'errors.pleaseEnterToken' => 'Voer een token in',
+			'errors.invalidToken' => 'Ongeldig token',
 			'errors.failedToVerifyToken' => ({required Object error}) => 'Kon token niet verifiëren: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Kon niet wisselen naar ${displayName}',
 			'libraries.title' => 'Bibliotheken',

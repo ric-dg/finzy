@@ -264,6 +264,8 @@ class _Translations$settings$sv implements Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidofältet förblir expanderat och innehållsytan anpassas';
 	@override String get showUnwatchedCount => 'Visa antal osedda';
 	@override String get showUnwatchedCountDescription => 'Visa antal osedda avsnitt för serier och säsonger';
+	@override String get showRatings => 'Visa betyg';
+	@override String get showRatingsDescription => 'Visa betyg från kritiker, publik och dina egna';
 	@override String get playerBackend => 'Spelarmotor';
 	@override String get exoPlayer => 'ExoPlayer (Rekommenderad)';
 	@override String get exoPlayerDescription => 'Android-nativ spelare med bättre hårdvarustöd';
@@ -1472,6 +1474,8 @@ extension on TranslationsSv {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidofältet förblir expanderat och innehållsytan anpassas',
 			'settings.showUnwatchedCount' => 'Visa antal osedda',
 			'settings.showUnwatchedCountDescription' => 'Visa antal osedda avsnitt för serier och säsonger',
+			'settings.showRatings' => 'Visa betyg',
+			'settings.showRatingsDescription' => 'Visa betyg från kritiker, publik och dina egna',
 			'settings.playerBackend' => 'Spelarmotor',
 			'settings.exoPlayer' => 'ExoPlayer (Rekommenderad)',
 			'settings.exoPlayerDescription' => 'Android-nativ spelare med bättre hårdvarustöd',
@@ -1845,10 +1849,10 @@ extension on TranslationsSv {
 			'errors.noClientAvailable' => 'Ingen klient tillgänglig',
 			'errors.authenticationFailed' => ({required Object error}) => 'Autentisering misslyckades: ${error}',
 			'errors.couldNotLaunchUrl' => 'Kunde inte öppna autentiserings-URL',
-			'errors.pleaseEnterToken' => 'Vänligen ange en token',
-			'errors.invalidToken' => 'Ogiltig token',
 			_ => null,
 		} ?? switch (path) {
+			'errors.pleaseEnterToken' => 'Vänligen ange en token',
+			'errors.invalidToken' => 'Ogiltig token',
 			'errors.failedToVerifyToken' => ({required Object error}) => 'Misslyckades att verifiera token: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Misslyckades att byta till ${displayName}',
 			'libraries.title' => 'Bibliotek',

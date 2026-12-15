@@ -264,6 +264,8 @@ class _Translations$settings$it implements Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'La barra laterale rimane espansa e l\'area del contenuto si adatta';
 	@override String get showUnwatchedCount => 'Mostra conteggio non visti';
 	@override String get showUnwatchedCountDescription => 'Mostra il numero di episodi non visti per serie e stagioni';
+	@override String get showRatings => 'Mostra valutazioni';
+	@override String get showRatingsDescription => 'Visualizza le valutazioni della critica, del pubblico e personali';
 	@override String get playerBackend => 'Motore di riproduzione';
 	@override String get exoPlayer => 'ExoPlayer (Consigliato)';
 	@override String get exoPlayerDescription => 'Lettore nativo Android con migliore supporto hardware';
@@ -1472,6 +1474,8 @@ extension on TranslationsIt {
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barra laterale rimane espansa e l\'area del contenuto si adatta',
 			'settings.showUnwatchedCount' => 'Mostra conteggio non visti',
 			'settings.showUnwatchedCountDescription' => 'Mostra il numero di episodi non visti per serie e stagioni',
+			'settings.showRatings' => 'Mostra valutazioni',
+			'settings.showRatingsDescription' => 'Visualizza le valutazioni della critica, del pubblico e personali',
 			'settings.playerBackend' => 'Motore di riproduzione',
 			'settings.exoPlayer' => 'ExoPlayer (Consigliato)',
 			'settings.exoPlayerDescription' => 'Lettore nativo Android con migliore supporto hardware',
@@ -1845,10 +1849,10 @@ extension on TranslationsIt {
 			'errors.noClientAvailable' => 'Nessun client disponibile',
 			'errors.authenticationFailed' => ({required Object error}) => 'Autenticazione fallita: ${error}',
 			'errors.couldNotLaunchUrl' => 'Impossibile avviare URL di autenticazione',
-			'errors.pleaseEnterToken' => 'Inserisci token',
-			'errors.invalidToken' => 'Token non valido',
 			_ => null,
 		} ?? switch (path) {
+			'errors.pleaseEnterToken' => 'Inserisci token',
+			'errors.invalidToken' => 'Token non valido',
 			'errors.failedToVerifyToken' => ({required Object error}) => 'Verifica token fallita: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Impossibile passare a ${displayName}',
 			'libraries.title' => 'Librerie',
